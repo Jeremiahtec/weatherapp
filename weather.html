@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- <style>
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background-color: rgb(31, 146, 241);
+    }
+
+    input {
+        padding: 10px;
+        height: 50px;
+        width: 250px;
+        border-radius: 5px;
+        border: none;
+        margin-bottom: 10px;
+        position: absolute;
+    }
+
+    button {
+        padding: 10px 20px;
+        border-radius: 5px;
+        border: none;
+        color: rgb(84, 84, 255);
+        background-color: rgb(0, 0, 0);
+        cursor: pointer;
+        transition: 1s;
+        margin-top: 170px;
+    }
+
+    button:hover {
+        transition: 1s;
+        margin-top: 170px;
+    }
+
+    div {
+        /* background-color: red;
+        height: 50px;
+        width: 100px; */
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+        margin-top: 20px;
+        /* margin-bottom: 10px; */
+        /* position: relative; */
+    }
+</style> -->
+<body>
+    <div class="container">
+        <h1>Weather App</h1>
+        <input type="text" id="cityName" placeholder="Enter city name..." />
+        <button onclick="fetchWeather()">Get Weather</button>
+    
+        <div id="weatherDisplay" class="weather-card">
+        </div>
+    </div>
+
+    <!-- <input type="text" placeholder="Enter city name" id="cityName">
+    <button onclick="fetchWeather()">Get Weather</button>
+    <div id="weatherDisplay"></div> -->
+
+    <script>
+        function capitalizeFirstLetter(text) {
+            return text.charAt(0).toUpperCase() + text.slice(1);
+        }
+
+        const display = document.getElementById('weatherDisplay');
+        
+        async function fetchWeather() {
+            display.innerHTML = '';
+            const city = document.getElementById('cityName').value;
+            if (city === '') {
+                Swal.fire({
+                icon: 'warning',
+                title: 'Oops...',
+                text: 'You need to type in a city name',
+            });
+                return;
+            }
+            const weatherEndpoint = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=4f0e0831f86ee117434896e5ba8dde01`;
+            const response = await fetch(weatherEndpoint);
+            const newResponse = await response.json();
+            let description = newResponse.weather[0].description;
+            let capitalizedDesc = capitalizeFirstLetter(description); 
+
+            // console.log(newResponse);
+            display.innerHTML += `
+                                    <span>
+                                        <h1>${capitalizedDesc},</h1>
+                                        <h3>Temperature: ${(newResponse.main.temp - 273.15).toFixed(2)}°C,</h3>
+                                        Humidity: ${newResponse.main.humidity}%\n
+                                    </span>
+                                `;
+        }
+    </script>
+</body>
+</html>
